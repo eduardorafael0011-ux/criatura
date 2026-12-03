@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criatura — Pré-visualização</title>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<main class="game-shell">
+<svg class="forest-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="#172526"/>
+<stop offset=".55" stop-color="#536451"/>
+<stop offset="1" stop-color="#d4a36d"/>
+</linearGradient>
+<linearGradient id="ground" x2="0" y2="1">
+<stop stop-color="#667150"/>
+<stop offset="1" stop-color="#171d17"/>
+</linearGradient>
+<radialGradient id="haze">
+<stop stop-color="#f1bd7d" stop-opacity=".75"/>
+<stop offset="1" stop-color="#f1bd7d" stop-opacity="0"/>
+</radialGradient>
+<filter id="blur">
+<feGaussianBlur stdDeviation="24"/>
+</filter>
+</defs>
+<rect width="1440" height="900" fill="url(#sky)"/>
+<ellipse cx="790" cy="480" rx="380" ry="180" fill="url(#haze)" filter="url(#blur)"/>
+<path d="M0 470 210 245l145 167 206-265 227 300 178-215 239 253 122-143 113 139v220H0z" fill="#293934" opacity=".8"/>
+<path d="M0 530 180 352l150 172 179-222 178 239 184-196 217 238 170-207 182 182v204H0z" fill="#354638" opacity=".86"/>
+<path d="M0 510q210-55 395 22t403-12q274-91 642 25v355H0z" fill="url(#ground)"/>
+<g fill="#18231e">
+<path d="M66 0h34v900H66zM-45 368 83 55l127 313h-57l111 206H-99l111-206z"/>
+<path d="M278 0h29v900h-29zM191 404 292 94l105 310h-49l96 187H145l95-187z"/>
+<path d="M1268 0h38v900h-38zM1171 397l117-341 121 341h-54l113 222h-362l115-222z"/>
+<path d="M1430 0h31v900h-31zM1360 440l92-282 94 282h-42l88 175h-282l90-175z"/>
+<path d="M462 0h21v268h-21zM407 150l66-199 69 199h-31l67 125H369l66-125z"/>
+<path d="M1004 0h28v330h-28zM930 201l87-266 91 266h-40l88 161H879l89-161z"/>
+</g>
+<path d="M0 618 84 411l87 207h-38l76 128H-39l77-128zM260 650l75-179 76 179h-34l69 109H222l69-109zM1085 656l81-207 83 207h-38l73 124h-238l73-124z" fill="#27342a"/>
+<ellipse cx="735" cy="739" rx="130" ry="31" fill="#f8a45f" opacity=".5" filter="url(#blur)"/>
+<g fill="#111612">
+<path d="M660 665q8-36 31-38 24 2 29 38l12 82h-79zM665 633q1-35 26-37 28 2 27 37l-13 13-29-2zM704 695l36-35 11 11-26 44-19 9zM775 677q9-39 34-40 25 2 32 40l12 72h-91zM780 642q0-36 29-39 29 4 29 39l-14 12-31-2zM836 697l30-24 8 13-23 32-19 7z"/>
+</g>
+<g fill="#d99a5a">
+<path d="M738 754q-16-24 0-47 2 15 11 20 11-16 5-31 32 27 12 58z"/>
+<path d="M746 750q-7-12 2-24 1 9 7 11 5-11 1-17 18 16 6 30z" fill="#fff0b2"/>
+</g>
+<g class="creature" fill="#101612">
+<path d="M1110 467l-24-92 38 54 2-91 28 84 49-54-29 91q33 35 25 101l-10 70-31-16-19 18-16-23-26 9 8-75q-27-32 5-76zM1134 550l-30 120 18 6 39-103 21 102 19-5-4-136z"/>
+</g>
+<g fill="#edc184">
+<circle cx="1153" cy="494" r="3"/>
+<circle cx="1171" cy="493" r="3"/>
+</g>
+</svg>
+<div class="grain">
+</div>
+<section class="start-panel">
+<section class="title-block">
+<div class="eyebrow">SERRA DO CEDRO <span aria-hidden="true">·</span> 01:47</div>
+<h1>CRIATURA</h1>
+<p class="subtitle">A serra não esquece.</p>
+</section>
+<nav class="main-menu">
+<button class="menu-button selected">
+<span class="button-glyph">▶</span>
+<span>Novo jogo</span>
+<span class="button-hint">COMEÇAR A INVESTIGAÇÃO</span>
+</button>
+<button class="menu-button">
+<span class="button-glyph">◷</span>
+<span>Continuar</span>
+<span class="button-hint">NENHUM REGISTRO ENCONTRADO</span>
+</button>
+<button class="menu-button">
+<span class="button-glyph">⚙</span>
+<span>Opções</span>
+<span class="button-hint">ÁUDIO E ACESSIBILIDADE</span>
+</button>
+</nav>
+
+</main>
+</body>
+</html>
