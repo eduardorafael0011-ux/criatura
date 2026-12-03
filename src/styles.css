@@ -1,0 +1,473 @@
+/* =============================================================================
+   1. Tipografia e valores globais
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #f4efe3;
+  background: #101713;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --color-ink: #f4efe3;
+  --color-muted: #c5c2b5;
+  --color-moss: #28372d;
+  --color-amber: #d99a68;
+  --color-panel: rgba(18, 27, 22, .82);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-interface: 'Space Grotesk', sans-serif;
+  --font-label: 'DM Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+/* =============================================================================
+   2. Cena da floresta e tratamento de atmosfera
+   ============================================================================= */
+
+.game-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(20px, 5vw, 76px);
+  background: #18211a;
+}
+
+.game-shell::before,
+.game-shell::after {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.game-shell::before {
+  background:
+    linear-gradient(90deg, rgba(8, 14, 12, .5), rgba(9, 15, 13, .08) 58%, rgba(8, 14, 12, .12)),
+    linear-gradient(0deg, rgba(8, 13, 11, .52), transparent 38%, rgba(8, 12, 12, .16));
+}
+
+.game-shell::after {
+  z-index: -1;
+  background: radial-gradient(ellipse at 70% 52%, transparent 18%, rgba(5, 10, 8, .36) 100%);
+}
+
+.forest-art {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+  animation: arrive 1.6s ease-out both;
+}
+
+.grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+/* =============================================================================
+   3. Cartão principal e identidade do jogo
+   ============================================================================= */
+
+.start-panel {
+  width: min(100%, 470px);
+  padding: clamp(25px, 4vw, 42px);
+  border: 1px solid rgba(236, 226, 205, .2);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(25, 36, 29, .9), var(--color-panel));
+  box-shadow: 0 28px 90px rgba(4, 9, 6, .4), inset 0 1px rgba(255, 255, 255, .08);
+  backdrop-filter: blur(18px);
+  animation: rise .8s both;
+}
+
+.title-block {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d8ae87;
+  font: 10px var(--font-label);
+  letter-spacing: .16em;
+}
+
+.eyebrow span {
+  color: var(--color-amber);
+}
+
+.title-block h1 {
+  margin: 14px 0 0;
+  color: var(--color-ink);
+  font: 800 clamp(52px, 6vw, 68px)/.98 var(--font-display);
+  letter-spacing: .025em;
+  text-shadow: 0 8px 32px rgba(4, 8, 6, .38);
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: #d5c1a6;
+  font: italic 19px var(--font-display);
+  letter-spacing: .025em;
+}
+
+/* =============================================================================
+   4. Menu principal e estados dos botões
+   ============================================================================= */
+
+.main-menu {
+  display: grid;
+  gap: 10px;
+}
+
+.menu-button {
+  display: grid;
+  min-height: 62px;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  padding: 11px 16px;
+  border: 1px solid rgba(238, 229, 208, .15);
+  border-radius: 15px;
+  background: rgba(8, 15, 11, .28);
+  color: #ede8dc;
+  cursor: pointer;
+  text-align: left;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  backdrop-filter: blur(6px);
+  column-gap: 10px;
+  font: 500 16px var(--font-interface);
+}
+
+.menu-button:hover,
+.menu-button:focus-visible {
+  border-color: rgba(230, 177, 127, .72);
+  outline: none;
+  background: rgba(114, 86, 57, .28);
+  transform: translateY(-2px);
+}
+
+.menu-button.selected {
+  border-color: rgba(222, 166, 116, .58);
+  background: linear-gradient(100deg, rgba(152, 103, 64, .32), rgba(36, 49, 38, .45));
+}
+
+.menu-button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.menu-button:disabled:hover {
+  transform: none;
+}
+
+.button-glyph {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(220, 164, 112, .12);
+  color: #e3b183;
+  font-size: 12px;
+}
+
+.button-hint {
+  grid-column: 2;
+  margin-top: 3px;
+  color: rgba(224, 217, 198, .55);
+  font: 8px var(--font-label);
+  letter-spacing: .12em;
+}
+
+/* =============================================================================
+   5. Janelas de opções e introdução
+   ============================================================================= */
+
+.dialog-backdrop {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  padding: 20px;
+  background: rgba(7, 11, 9, .68);
+  animation: fade .2s;
+  backdrop-filter: blur(9px);
+  place-items: center;
+}
+
+.dialog {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 40px 42px 36px;
+  border: 1px solid rgba(216, 169, 123, .35);
+  border-radius: 22px;
+  background: #20271f;
+  box-shadow: 0 28px 90px rgba(5, 8, 6, .8);
+  color: #eee7d7;
+}
+
+.dialog::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(238, 226, 201, .08);
+  border-radius: 16px;
+  content: '';
+  pointer-events: none;
+}
+
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(238, 226, 201, .14);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .04);
+  color: #d9c6aa;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.dialog-kicker {
+  color: #ce9a6f;
+  font: 9px var(--font-label);
+  letter-spacing: .18em;
+}
+
+.dialog h2 {
+  margin: 10px 0 20px;
+  color: #f1e7d5;
+  font: 600 37px var(--font-display);
+}
+
+.dialog p {
+  color: #c9c6ba;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dialog .dialog-note {
+  margin: 22px 0;
+  padding-left: 14px;
+  border-left: 2px solid #bc8056;
+  color: #d6aa81;
+  font: italic 15px/1.7 var(--font-display);
+}
+
+.dialog-action {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding: 12px 16px;
+  border: 1px solid #c78e62;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #c18b61, #d3a275);
+  color: #171a16;
+  cursor: pointer;
+  font: 600 14px var(--font-interface);
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.dialog-action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Opções de áudio e leitura */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.setting-row strong,
+.setting-row small {
+  display: block;
+}
+
+.setting-row strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.setting-row small {
+  margin-top: 4px;
+  color: #99988d;
+  font-size: 11px;
+}
+
+.toggle,
+.setting-row select {
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 10px;
+  background: #171d18;
+  color: #dfd6c5;
+  cursor: pointer;
+  font: 10px var(--font-label);
+  letter-spacing: .05em;
+}
+
+.toggle i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: #b78059;
+}
+
+.toggle[aria-pressed='false'] i {
+  background: #646960;
+}
+
+.setting-row select {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* =============================================================================
+   6. Animações
+   ============================================================================= */
+
+.creature {
+  transform-origin: 1150px 520px;
+  animation: watch 7s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes arrive {
+  from { opacity: .3; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes watch {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =============================================================================
+   7. Layouts responsivos e acessibilidade de movimento
+   ============================================================================= */
+
+@media (max-width: 640px) {
+  .game-shell {
+    align-items: flex-end;
+    padding: 16px;
+  }
+
+  .forest-art {
+    object-position: 58% center;
+  }
+
+  .start-panel {
+    width: 100%;
+    padding: 25px 22px 22px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(22, 32, 25, .92), rgba(15, 23, 18, .88));
+  }
+
+  .title-block {
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .title-block h1 {
+    font-size: clamp(49px, 13vw, 64px);
+  }
+
+  .subtitle {
+    font-size: 17px;
+  }
+
+  .main-menu {
+    gap: 8px;
+  }
+
+  .menu-button {
+    min-height: 58px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+
+  .dialog {
+    padding: 35px 25px 27px;
+    border-radius: 19px;
+  }
+
+  .dialog h2 {
+    font-size: 31px;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 641px) {
+  .start-panel {
+    padding: 24px 30px;
+  }
+
+  .title-block {
+    margin-bottom: 18px;
+  }
+
+  .menu-button {
+    min-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
